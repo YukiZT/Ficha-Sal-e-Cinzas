@@ -1,0 +1,23 @@
+:root{--papel:#f7f3ea;--caixa:#fffdf7;--tinta:#1e1a16;--filete:#6f665a;--fraco:#5c544a;--latao:#6f665a;--lacre:#8c2f1b}
+:root.noite{--papel:#1f1a15;--caixa:#2a241d;--tinta:#eee4cf;--filete:#8f8472;--fraco:#bcb19d;--lacre:#e0765c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papel);color:var(--tinta);font:15px/1.35 'EB Garamond',Georgia,serif;overflow-wrap:anywhere}
+header{display:flex;justify-content:center;gap:12px;align-items:center;padding:4px;border-bottom:3px double var(--filete)}
+header a{font:20px 'IM Fell English',serif;color:inherit;text-decoration:none}
+header button{min-height:32px}
+main{max-width:1150px;margin:auto;padding:8px}
+h1,h2{font-family:'IM Fell English',serif;font-weight:400;margin:0 0 6px}h1{font-size:20px}h2{font-size:14px;font-variant:small-caps;letter-spacing:.05em}
+section{background:var(--caixa);border:1.5px solid var(--tinta);border-radius:3px 7px 4px 6px;padding:8px;margin-bottom:8px;min-width:0}
+input,select,textarea,button,.btn{font:16px 'Special Elite',monospace;color:inherit;background:var(--caixa);border:1px solid var(--filete);border-radius:3px;min-height:40px;padding:4px 8px;max-width:100%}
+button,.btn{cursor:pointer;text-decoration:none;display:inline-block;line-height:28px}
+.forte{background:var(--tinta);color:var(--papel)}
+:focus-visible{outline:3px solid var(--lacre)}
+.linha{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0}
+label{display:flex;flex-direction:column}
+.num{font:18px 'Special Elite',monospace}
+.aviso{color:var(--lacre);font-weight:700;margin:4px 0}
+input,select,textarea{line-height:1.5}input:not([type=checkbox]){min-height:48px;padding:10px 8px 6px}
+.sel-w{min-width:0}.sel-w>button{width:100%;text-align:left}.sel-w>button::after{content:' ▾'}
+.sel-lista{border:1.5px solid var(--tinta);background:var(--caixa);max-height:240px;overflow-y:auto}
+.sel-lista button{display:block;width:100%;text-align:left;border:0;border-bottom:1px dotted var(--filete)}
+.sel-lista button[disabled]{opacity:.45}
