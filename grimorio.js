@@ -91,7 +91,7 @@ function memorizar(x){const marc=p.grim.filter(e=>e.q>0);
  p.mem=marc.flatMap(e=>Array.from({length:e.q},()=>{const m={...e,rev:formaDe(e).rev,usada:false};delete m.q;return m}));p.prep=true;gAba='mem';
  return`${p.mem.length} magia(s) memorizada(s) para hoje.`}
 
-function grimClique(b){const{g,k}=b.dataset,e=p.grim[k];gAviso='';
+async function grimClique(b){const{g,k}=b.dataset,e=p.grim[k];gAviso='';
  if(g==='aba'){gAba=k;return tela()}
  if(g==='catalogo')return abreCatalogo();
  if(g==='descs'){if(descAberta())[...abertos].forEach(c=>c.startsWith('m:')&&abertos.delete(c));else(gAba==='mem'?p.mem:p.grim).forEach(m=>abertos.add(chaveDesc(gAba,formaDe(m))));return tela()}
@@ -99,11 +99,11 @@ function grimClique(b){const{g,k}=b.dataset,e=p.grim[k];gAviso='';
  if(g==='mais')e.q++;
  if(g==='menos')e.q=Math.max(0,e.q-1);
  if(g==='rev')e.rev=!e.rev;
- if(g==='rm'){if(!confirm('Remover '+e.n+' do Grimório?'))return;p.grim.splice(k,1)}
- if(g==='rmtodas'){if(!p.grim.length||!confirm('Remover TODAS as magias do Grimório?'))return;p.grim=[];gAviso='Grimório esvaziado.'}
+ if(g==='rm'){if(!await ask('Remover '+e.n+' do Grimório?',null,'Remover'))return;p.grim.splice(k,1)}
+ if(g==='rmtodas'){if(!p.grim.length||!await ask('Remover TODAS as magias do Grimório?',null,'Remover todas'))return;p.grim=[];gAviso='Grimório esvaziado.'}
  if(g==='desmarcar')p.grim.forEach(m=>m.q=0);
  if(g==='memorizar')gAviso=memorizar(calc());
- if(g==='descansar'){if(!confirm('Descansar? As magias memorizadas de hoje são liberadas e os rituais reabrem.'))return;p.mem=[];p.prep=false;p.fechadas=[];gAviso='Descansou. Preparação e rituais liberados. As marcas do Grimório continuam: toque em “Memorizar”.'}
+ if(g==='descansar'){if(!await ask('Descansar? As magias memorizadas de hoje são liberadas e os rituais reabrem.',null,'Descansar'))return;p.mem=[];p.prep=false;p.fechadas=[];gAviso='Descansou. Preparação e rituais liberados. As marcas do Grimório continuam: toque em “Memorizar”.'}
  if(g==='usar')p.mem[k].usada=!p.mem[k].usada;
  if(g==='ritual'){ritAtualiza();const r=ritCalc(calc()),v=+rit.r;
   if(!r.nome){gAviso='Escolha a magia do ritual.';return tela()}
@@ -112,12 +112,12 @@ function grimClique(b){const{g,k}=b.dataset,e=p.grim[k];gAviso='';
   const base=rit.magia==='*'?r.nome:rit.magia;if(!p.fechadas.includes(base))p.fechadas.push(base);
   Object.assign(rit,{magia:'',nome:'',c:1,cond:[],acima:'',aj:'',r:'',preco:''});
   gAviso=(ok?'Ritual bem-sucedido. ':'Ritual falhou. ')+r.nome+' fica fechada até a manhã seguinte.'}
- if(g==='rmrit'){if(!confirm('Apagar este ritual do histórico?'))return;p.rituais.splice(k,1)}
+ if(g==='rmrit'){if(!await ask('Apagar este ritual do histórico?',null,'Apagar'))return;p.rituais.splice(k,1)}
  if(g==='irfalha'){falhaDe=p.rituais[k].n;gAba='falhas';return tela()}
  if(g==='falha'){const n=$('#fm').value.trim(),efeito=$('#fe').value.trim(),marca=$('#fx').value.trim();
   if(!n&&!efeito&&!marca){gAviso='Descreva a falha antes de registrar.';return tela()}
   p.falhas.push({q:hoje(),n,efeito,marca,perm:$('#fp').checked});falhaDe='';gAviso='Falha Arcana registrada.'}
- if(g==='rmfalha'){if(!confirm('Apagar esta falha?'))return;p.falhas.splice(k,1)}
+ if(g==='rmfalha'){if(!await ask('Apagar esta falha?',null,'Apagar'))return;p.falhas.splice(k,1)}
  salvar()}
 function grimMuda(t){
  if(t.dataset.g==='temmagia'){p.magia=t.checked;return salvar()}
@@ -128,7 +128,7 @@ const C=document.createElement('dialog');C.id='catalogo';C.setAttribute('aria-la
 function catLista(){const l=MAGIAS.filter(m=>(!cCirc||m.c===cCirc)&&m.n.toLowerCase().includes(cBusca.toLowerCase()));
  C.querySelector('#ccont').textContent=`${p.grim.length} / ${CAP_GRIMORIO} no grimório`;
  C.querySelector('#clista').innerHTML=l.map((m,i)=>{const tem=p.grim.some(e=>e.n===m.n);
-  return(!i||l[i-1].c!==m.c?`<h2>${m.c}º círculo</h2>`:'')+`<div class="magia"><div class="m-l1"><div class="nome"><b>${esc(m.n)}</b> <span class="tag">${esc(m.tipo)}</span>${m.rev?' <span class="tag">Tem reverso</span>':''}</div><button data-c="add" data-n="${esc(m.n)}" ${tem?'disabled':''}>${tem?'No grimório ✓':'Escrever'}</button></div>
+  return(!i||l[i-1].c!==m.c?`<h2>${m.c}º círculo</h2>`:'')+`<div class="magia"><div class="m-l1"><div class="nome"><b>${esc(m.n)}</b> <span class="tag">${esc(m.tipo)}</span>${m.rev?' <span class="tag">Tem reverso</span>':''}</div><button data-c="add" data-n="${esc(m.n)}" aria-pressed="${tem}" class="${tem?'forte':''}">${tem?'✓ Remover':'Escrever'}</button></div>
   <details><summary><small>Descrição</small></summary><div class="desc"><p><small>Duração: ${esc(m.dur||'–')} · Alcance: ${esc(m.alc||'–')}</small></p>${md(m.desc)}${m.rev?`<p><b>Reverso: ${esc(m.rev.n)}</b></p>${md(m.rev.desc)}`:''}</div></details></div>`}).join('')||'<p>Nada por aqui.</p>'}
 function abreCatalogo(){cBusca='';cCirc=0;
  C.innerHTML=`<div class="m-topo"><h1>Escrever no grimório</h1><button data-c="fechar" aria-label="Fechar">✕</button></div>
@@ -142,7 +142,8 @@ function abreCatalogo(){cBusca='';cCirc=0;
 C.onclick=e=>{const b=e.target.closest('button');if(!b)return;const{c,n}=b.dataset;
  if(c==='fechar')return C.close();
  if(c==='circ'){cCirc=+n;C.querySelectorAll('[data-c=circ]').forEach(x=>x.classList.toggle('forte',x===b));return catLista()}
- if(c==='add'){p.grim.push({n,q:0});p.em=Date.now();gravar(lista);return catLista()}
+ if(c==='add'){const k=p.grim.findIndex(x=>x.n===n),tem=k<0;tem?p.grim.push({n,q:0}):p.grim.splice(k,1);p.em=Date.now();gravar(lista);
+  b.textContent=tem?'✓ Remover':'Escrever';b.setAttribute('aria-pressed',tem);b.classList.toggle('forte',tem);C.querySelector('#ccont').textContent=`${p.grim.length} / ${CAP_GRIMORIO} no grimório`;return}
  if(c==='nova'){const q=s=>C.querySelector(s).value.trim(),nome=q('#xn'),erro=C.querySelector('#xerro');
   if(!nome)return erro.textContent='Dê um nome à magia.';if(MAG[nome]||p.grim.some(m=>m.n===nome))return erro.textContent='Já existe uma magia com esse nome.';
   p.grim.push({n:nome,c:Math.min(6,Math.max(1,Math.round(+q('#xc'))||1)),tipo:q('#xt'),dur:q('#xd'),alc:q('#xa'),desc:q('#xdesc'),custom:1,q:0});p.em=Date.now();gravar(lista);

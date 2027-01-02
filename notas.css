@@ -1,0 +1,36 @@
+.nfs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}
+.fb{display:flex;flex:0 0 auto;border:1.5px solid var(--tinta);border-radius:6px;background:var(--caixa)}
+.fb.on{background:var(--tinta);color:var(--papel)}.fb.drop,.fb.new{border-style:dashed}.fb.drop{outline:3px dashed var(--lacre)}
+.fb button{background:none;border:0;color:inherit}
+.fbb{display:grid;justify-items:center;min-width:76px;min-height:60px;line-height:1.2;font:16px 'EB Garamond',Georgia,serif}
+.fbb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.bkw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);border:1.5px solid var(--tinta);background:var(--caixa);border-radius:4px}
+.pgl,.pgr{padding:12px;min-width:0;border:0;margin:0;background:none}
+.pgl{border-right:3px double var(--filete)}
+.bk .lb{margin:0;color:var(--fraco);font-size:14px}
+.pgl h2{font-size:24px;font-variant:normal;letter-spacing:0}
+.pls{list-style:none;margin:0 0 8px;padding:0}
+.pr{display:flex;align-items:center;border-bottom:1px dotted var(--filete)}
+.pr.on{background:var(--papel);box-shadow:inset 4px 0 var(--tinta)}
+.pr.dgg,.fb.dgg{position:relative;z-index:5;opacity:.85}
+.gp{cursor:grab;touch-action:none;user-select:none;padding:10px 6px}.gp::before{content:'⠿';font-size:18px}
+button.prb{flex:1;min-width:0;display:flex;gap:6px;align-items:baseline;background:none;border:0;text-align:left;font:17px 'EB Garamond',Georgia,serif}
+.tt:empty::before{content:'Sem título';color:var(--fraco)}
+.tt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ld{flex:1;border-bottom:1px dotted var(--filete)}
+.nn,.wc{font:13px 'Special Elite',monospace;color:var(--fraco)}
+input.ntt{width:100%;border:0;border-bottom:1.5px solid var(--tinta);background:none;font:22px 'IM Fell English',serif}
+.ntb,.mk,.nft{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:6px 0}
+.mk button{min-width:40px;padding:4px}
+textarea.nta{min-height:50vh;field-sizing:content;font:17px/1.45 'EB Garamond',Georgia,serif}
+.nv{min-height:40vh;font-size:17px;line-height:1.45}.nv a{color:var(--lacre)}
+.nv blockquote{border-left:3px solid var(--filete);margin:8px 0;padding-left:10px}
+.nv pre{overflow-x:auto;border:1px solid var(--filete);padding:8px}.nv .tw{overflow-x:auto}.nv td,.nv th{border:1px solid var(--filete);padding:3px 6px}
+.nv li.tk{list-style:none}.nv li.tk input{width:20px;height:20px;min-height:0;margin-right:6px}
+.nft span{flex:1;color:var(--fraco)}
+.vb{display:none}
+.nbk.fl .pgl{display:none}.nbk.fl .bkw{grid-template-columns:minmax(0,1fr)}
+@media(max-width:760px){
+ .bkw{grid-template-columns:minmax(0,1fr)}
+ .pgl{border:0}.pgr,.nbk.rd .pgl{display:none}.nbk.rd .pgr{display:block}
+ .vb{display:inline-block}.nfb{display:none}
+}

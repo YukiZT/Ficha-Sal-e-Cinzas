@@ -3,3 +3,5 @@
 .filtros{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
 .filtros fieldset{border:0;border-top:1px solid var(--filete);padding:4px 0;margin:0}.filtros label{flex-direction:row;gap:8px;align-items:center;min-height:36px}
 #q{flex:1;min-width:0}
+
+.cred{border-top:3px double var(--filete);margin-top:16px;padding-top:4px;font-size:14px}.cred a{color:inherit}

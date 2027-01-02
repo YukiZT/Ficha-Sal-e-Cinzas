@@ -90,3 +90,8 @@ LOJA.forEach(i=>{const k=chave(i.n),d=porNome[k]||(/\([gp]\)/.test(k)?'':semPar[
  if(i.n.startsWith('Ânfora'))delete i.d;
  if(i.n.startsWith('Água Benta')){i.cat='Armas';delete i.eq}
  if(i.cap)i.cat='Contêineres';if(i.n.startsWith('Grimório'))i.cat='Outros'});
+
+// Qual munição cada arma aceita. O Mestre pode corrigir aqui.
+const MUNICAO={'Arco curto':['Flechas (20) e aljava','Flecha com ponta de prata'],'Arco longo':['Flechas (20) e aljava','Flecha com ponta de prata'],
+'Funda':['Pedras de funda (10)'],'Besta leve':['Setas leves (10) e caixa'],'Besta pesada':['Setas pesadas (10) e caixa'],
+'Pistola':['Bolsa de munição'],'Bacamarte':['Bolsa de munição'],'Mosquete':['Bolsa de munição'],'Mosquete pesado':['Bolsa de munição']};

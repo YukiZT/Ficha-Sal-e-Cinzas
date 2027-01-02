@@ -1,0 +1,15 @@
+.dz{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+.dz section{margin:0}
+.dz-tray{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;min-height:68px}
+.dz-die{display:grid;justify-items:center}.dz-die svg{width:52px;height:52px;fill:var(--papel);stroke:var(--tinta);stroke-width:3}
+.dz-die text{fill:var(--tinta);stroke:none;text-anchor:middle;font-family:'Special Elite',monospace}
+.dz-die .dz-in{fill:none;stroke-width:1.5}.dz-die.x{opacity:.4}.dz-die.mx svg,.dz-die.mn svg{stroke:var(--lacre);stroke-width:6}
+.dz-res{text-align:center;margin:6px 0}.dz-v{font:40px 'Special Elite',monospace}.dz-v.long{font-size:18px}
+.dz-d small{display:block;color:var(--fraco)}
+.dz-f{display:flex;gap:6px}.dz-f input{flex:1;min-width:0}
+.dz-k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:6px 0}
+.quem{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.quem input{width:100%}
+.dz-h{list-style:none;padding:0;margin:0;max-height:55vh;overflow-y:auto}.dz-h li{border-bottom:1px dotted var(--filete);padding:5px 0}
+.dz-hq{display:flex;justify-content:space-between;gap:8px}.dz-hq time{color:var(--fraco);font-size:14px}.dz-hv{font:18px 'Special Elite',monospace;margin-right:6px}
+.dz-bad{color:var(--lacre)}.dz-help dt{margin-top:6px}.dz-help dd{margin:0}
+@media(min-width:800px){.dz{grid-template-columns:1fr 1fr;align-items:start}.dz-help{grid-column:1/-1}}
